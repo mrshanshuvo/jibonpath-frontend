@@ -55,7 +55,7 @@ The `/login` portal includes an automated **1-Click Demo Login Grid** pre-config
 
 ---
 
-## 🗺️ Complete Route Catalog (29 Static & Dynamic Routes)
+## 🗺️ Complete Route Catalog
 
 ### 1. Public Portals
 
@@ -76,6 +76,7 @@ The `/login` portal includes an automated **1-Click Demo Login Grid** pre-config
 - `/patient` — Patient operational dashboard, active emergency triage requests, and payment settlement actions.
 - `/patient/book` — 4-stage Emergency Booking Wizard with browser GPS coordinates, Dhaka quick-pickup points, and clinical triage priority selection.
 - `/patient/payments` — Settlement history table with status badges and payment gateway breakdown.
+- `/patient/track/[id]` — Live Mapbox ambulance telemetry tracking view for an active emergency request.
 - `/patient/invoice/[id]` — Printable electronic medical transport invoice (`window.print()`).
 - `/patient/profile` — Account security details and contact information.
 
@@ -92,8 +93,10 @@ The `/login` portal includes an automated **1-Click Demo Login Grid** pre-config
 - `/admin/fleet` — Ambulance fleet registry, operational status filters, commissioning modal, and maintenance locks.
 - `/admin/drivers` — Paramedic driver directory and BRTA license commissioning wizard.
 - `/admin/dispatches` — Metropolitan dispatch logs with full 6-stage audit checkpoints.
+- `/admin/dispatches/[id]/mobilize` — Dispatch mobilization console for assigning available ambulances and drivers.
 - `/admin/users` — Role-based access control manager (role toggles, suspend/activate account, soft delete).
 - `/admin/audit-logs` — Immutable audit trail of system events, logins, dispatch state modifications, and payments.
+- `/admin/logs` — System operational logs view.
 
 ### 6. Payment Gateways
 
@@ -116,6 +119,8 @@ Create a `.env.local` file in the root directory:
 
 ```env
 NEXT_PUBLIC_API_URL=https://ambulance-dispatch-backend-66f2.onrender.com/api/v1
+NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=your_mapbox_access_token
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
 ### 3. Run Development Server
@@ -140,6 +145,9 @@ npm run lint
 
 # Compile production bundle
 npm run build
+
+# Run Playwright E2E, visual regression, and accessibility tests
+npm run test:e2e
 ```
 
 ---
@@ -148,7 +156,7 @@ npm run build
 
 | Layer                    | Technologies                                                  |
 | :----------------------- | :------------------------------------------------------------ |
-| **Framework**            | Next.js 16.3.8 (App Router, Turbopack, Server Route Handlers) |
+| **Framework**            | Next.js 16.3.8 (App Router, Webpack dev, Server Route Handlers) |
 | **Runtime & Language**   | React 19.2.8, TypeScript 5 (Strict Mode)                      |
 | **Styling**              | Tailwind CSS v4, Lucide Icons, clsx, tailwind-merge           |
 | **State & Server Cache** | TanStack React Query v5, Zustand v5                           |
